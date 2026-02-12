@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISO's Essential Guide to Identity Security in the AI Era | Permiso</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #e3f2fd;
+        }
+        
+        .page {
+            width: 8.5in;
+            min-height: 11in;
+            margin: 0 auto 20px;
+            background: linear-gradient(to bottom, #b3e5fc 0%, #e1f5fe 100%);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            padding: 0.5in 0.6in 0.55in 0.6in;
+        }
+        
+        /* Cloud decorations - pushed further offscreen to avoid content overlap */
+        .cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.5);
+            border: 2px solid rgba(94, 53, 177, 0.25);
+            border-radius: 100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.5);
+            border: 2px solid rgba(94, 53, 177, 0.25);
+            border-radius: 100px;
+        }
+        
+        .cloud-1 {
+            width: 120px;
+            height: 50px;
+            top: 40px;
+            left: -50px;
+        }
+        
+        .cloud-1::before {
+            width: 60px;
+            height: 60px;
+            top: -25px;
+            left: 20px;
+        }
+        
+        .cloud-1::after {
+            width: 80px;
+            height: 80px;
+            top: -35px;
+            right: 10px;
+        }
+        
+        .cloud-2 {
+            width: 100px;
+            height: 40px;
+            top: 100px;
+            right: -40px;
+        }
+        
+        .cloud-2::before {
+            width: 50px;
+            height: 50px;
+            top: -20px;
+            left: 15px;
+        }
+        
+        .cloud-2::after {
+            width: 70px;
+            height: 70px;
+            top: -30px;
+            right: 5px;
+        }
+        
+        .cloud-3 {
+            width: 140px;
+            height: 55px;
+            bottom: 60px;
+            left: -60px;
+        }
+        
+        .cloud-3::before {
+            width: 70px;
+            height: 70px;
+            top: -30px;
+            left: 25px;
+        }
+        
+        .cloud-3::after {
+            width: 90px;
+            height: 90px;
+            top: -40px;
+            right: 15px;
+        }
+        
+        .cloud-4 {
+            width: 110px;
+            height: 45px;
+            bottom: 120px;
+            right: -45px;
+        }
+        
+        .cloud-4::before {
+            width: 55px;
+            height: 55px;
+            top: -22px;
+            left: 18px;
+        }
+        
+        .cloud-4::after {
+            width: 75px;
+            height: 75px;
+            top: -32px;
+            right: 8px;
+        }
+        
+                
+        /* Typography */
+        .main-title {
+            font-size: 44px;
+            font-weight: 900;
+            text-align: center;
+            margin: 50px 0 16px 0;
+            line-height: 1.1;
+            color: #fff;
+            text-shadow: 
+                -4px -4px 0 #5e35b1,
+                4px -4px 0 #5e35b1,
+                -4px 4px 0 #5e35b1,
+                4px 4px 0 #5e35b1,
+                0 0 20px rgba(94, 53, 177, 0.3);
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            text-align: center;
+            color: #1a237e;
+            margin: 0 auto 20px;
+            max-width: 600px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .page-title {
+            font-size: 34px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                -3px -3px 0 #5e35b1,
+                3px -3px 0 #5e35b1,
+                -3px 3px 0 #5e35b1,
+                3px 3px 0 #5e35b1;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #5e35b1;
+            margin: 10px 0 6px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a237e;
+            margin: 8px 0 6px 0;
+        }
+        
+        p, li {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #1a237e;
+        }
+        
+        /* Content boxes */
+        .highlight-box {
+            background: #fffde7;
+            border: 3px solid #fbc02d;
+            border-radius: 14px;
+            padding: 12px;
+            margin: 12px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .highlight-box h4 {
+            color: #f57c00;
+            margin-top: 0;
+            font-size: 13px;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid #5e35b1;
+            border-radius: 14px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 38px;
+            font-weight: 900;
+            color: #5e35b1;
+            display: block;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #1a237e;
+            font-weight: 600;
+        }
+        
+        .content-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #5e35b1;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin: 8px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .content-box h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        /* AI boxes */
+        .ai-box {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border: 3px solid #0288d1;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin: 10px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .ai-box h4 {
+            color: #01579b;
+            margin-top: 0;
+            font-size: 13px;
+        }
+        
+        /* Threat boxes */
+        .threat-box {
+            background: #ffebee;
+            border: 2px solid #e57373;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 6px 0;
+        }
+        
+        .threat-box h4 {
+            color: #c62828;
+            margin: 0 0 4px 0;
+            font-size: 13px;
+        }
+        
+        /* Grid layouts */
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 8px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 8px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .col-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #5e35b1;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        
+        .col-box h4 {
+            margin-top: 0;
+            font-size: 13px;
+        }
+        
+        .col-box ul {
+            margin: 6px 0 0 16px;
+            padding: 0;
+        }
+        
+        .col-box li {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+        
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(135deg, #5e35b1 0%, #7e57c2 100%);
+            border: 4px solid #fff;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            margin: 12px 0;
+            box-shadow: 0 8px 25px rgba(94, 53, 177, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .cta-box h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 22px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .cta-box p {
+            color: white;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .cta-box ul {
+            list-style: none;
+            text-align: left;
+            max-width: 480px;
+            margin: 14px auto;
+        }
+        
+        .cta-box li {
+            color: white;
+            padding: 5px 0;
+            font-size: 12px;
+        }
+        
+        .cta-box li::before {
+            content: "✓ ";
+            font-weight: 900;
+            margin-right: 8px;
+        }
+        
+        .cta-button {
+            background: #ffeb3b;
+            color: #1a237e;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 900;
+            border: 3px solid #1a237e;
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Lists */
+        ul {
+            margin: 6px 0 6px 16px;
+        }
+        
+        li {
+            margin-bottom: 3px;
+        }
+        
+        strong {
+            color: #1a237e;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 12px;
+            left: 0.6in;
+            right: 0.6in;
+            text-align: center;
+            font-size: 10px;
+            color: #5e35b1;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 8px 0;
+            background: white;
+            border: 3px solid #5e35b1;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+        
+        th {
+            background: #5e35b1;
+            color: white;
+            padding: 7px 10px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 11px;
+        }
+        
+        td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 11px;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+        
+        @media print {
+            .page {
+                margin: 0;
+                box-shadow: none;
+                min-height: 11in;
+                height: 11in;
+            }
+            
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    
+    <h1 class="main-title">THE CISO'S ESSENTIAL GUIDE TO IDENTITY SECURITY</h1>
+    
+    <p class="subtitle">Identity is the new perimeter. Traditional approaches are insufficient for cloud-first environments where human and non-human identities must be secured across IdPs, IaaS, PaaS, and SaaS layers.</p>
+    
+    <div class="stat-grid">
+        <div class="stat-box">
+            <span class="stat-number">45%</span>
+            <span class="stat-label">of orgs suffered identity breaches in the past year</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">76%</span>
+            <span class="stat-label">of breaches occurred in SaaS environments</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">90%</span>
+            <span class="stat-label">of breaches now involve identity-based attacks</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-number">80%</span>
+            <span class="stat-label">of critical data lives in PaaS and SaaS apps</span>
+        </div>
+    </div>
+    
+    <div class="highlight-box">
+        <h4>THE IDENTITY SECURITY CRISIS</h4>
+        <p>Traditional network perimeters have dissolved. Critical data now resides in IaaS, PaaS, and SaaS platforms. Employees authenticate to dozens of cloud services. Service accounts, API keys, and secrets proliferate across environments. Each identity represents a potential entry point for attackers.</p>
+        <p style="margin-top: 10px;"><strong>This guide provides CISOs with actionable strategies to detect, prevent, and respond to identity-based attacks across all environments. Organizations must secure human identities, non-human identities, and now emerging AI identities across their entire cloud infrastructure.</strong></p>
+    </div>
+    
+    <div class="ai-box">
+        <h4>THE EMERGING AI IDENTITY CHALLENGE</h4>
+        <p>As organizations adopt AI, a new category of identities emerges that traditional IAM and security tools were not designed to handle:</p>
+        <div class="three-col" style="margin-top: 8px;">
+            <div class="col-box">
+                <h4>AI Users</h4>
+                <p style="font-size: 11px; margin: 4px 0;">Employees using ChatGPT, Copilot, Claude</p>
+                <ul style="font-size: 10px;">
+                    <li>Shadow AI via personal accounts</li>
+                    <li>Data sharing with external models</li>
+                    <li>Federated auth bypassing controls</li>
+                </ul>
+            </div>
+            <div class="col-box">
+                <h4>AI Builders</h4>
+                <p style="font-size: 11px; margin: 4px 0;">Developers creating/deploying AI</p>
+                <ul style="font-size: 10px;">
+                    <li>API key exposure in code</li>
+                    <li>Model access without governance</li>
+                    <li>Training data permissions</li>
+                </ul>
+            </div>
+            <div class="col-box">
+                <h4>AI Agents</h4>
+                <p style="font-size: 11px; margin: 4px 0;">Autonomous AI systems</p>
+                <ul style="font-size: 10px;">
+                    <li>Inherited excessive permissions</li>
+                    <li>Unmonitored autonomous actions</li>
+                    <li>Machine-speed operations</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top: 8px; font-size: 11px;"><strong>Permiso extends identity security coverage to include AI users, builders, and agents</strong>, providing the same runtime intelligence and threat detection across this new attack surface.</p>
+    </div>
+    
+    <div class="footer">
+        Permiso Security © 2025 | Page 1 of 5 | permiso.io
+    </div>
+</div>
+
+<!-- PAGE 2: THREAT LANDSCAPE -->
+<div class="page">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    
+    <h2 class="page-title">The Identity Threat Landscape</h2>
+    
+    <p>Identity-based attacks account for 90% of breaches. Digital identities including human users, service accounts, API keys, and secrets are the primary attack vector. The challenge: securing identities across fragmented environments (IdP, IaaS, PaaS, SaaS) where traditional tools provide limited visibility.</p>
+    
+    <h3 style="margin: 10px 0 6px 0;">Breach Risk by Environment</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Environment</th>
+                <th>Breach Rate</th>
+                <th>Primary Risk</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>SaaS</strong></td>
+                <td>76%</td>
+                <td>Federated auth, OAuth token theft</td>
+            </tr>
+            <tr>
+                <td><strong>IaaS</strong></td>
+                <td>58%</td>
+                <td>API key compromise, privilege escalation</td>
+            </tr>
+            <tr>
+                <td><strong>PaaS</strong></td>
+                <td>48%</td>
+                <td>Service account abuse, pipeline access</td>
+            </tr>
+            <tr>
+                <td><strong>Identity Providers</strong></td>
+                <td>43%</td>
+                <td>SSO compromise, MFA bypass</td>
+            </tr>
+            <tr>
+                <td><strong>On-Premises</strong></td>
+                <td>39%</td>
+                <td>Legacy protocols, stale accounts</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3 style="margin: 10px 0 6px 0;">Critical Identity Attack Methods</h3>
+    
+    <div class="three-col">
+        <div class="threat-box">
+            <h4>OAuth Token Theft</h4>
+            <p style="font-size: 11px; margin: 0;">Adversaries steal OAuth tokens for SSO, gaining access to cloud services without passwords or MFA.</p>
+        </div>
+        <div class="threat-box">
+            <h4>API Key Compromise</h4>
+            <p style="font-size: 11px; margin: 0;">Exposed or stolen API keys allow unauthorized access to cloud services and data manipulation.</p>
+        </div>
+        <div class="threat-box">
+            <h4>Privilege Escalation</h4>
+            <p style="font-size: 11px; margin: 0;">Attackers compromise low-privilege accounts and escalate to admin permissions across hybrid environments.</p>
+        </div>
+        <div class="threat-box">
+            <h4>Adversary-in-the-Middle</h4>
+            <p style="font-size: 11px; margin: 0;">Interception of authentication flows to steal session cookies and bypass MFA protections.</p>
+        </div>
+        <div class="threat-box">
+            <h4>Credential Stuffing</h4>
+            <p style="font-size: 11px; margin: 0;">Using stolen credentials from previous breaches to gain access, especially when MFA is absent.</p>
+        </div>
+        <div class="threat-box">
+            <h4>Insider Threats</h4>
+            <p style="font-size: 11px; margin: 0;">Malicious or negligent insiders abusing legitimate access to sensitive systems and data.</p>
+        </div>
+    </div>
+    
+    <h3 style="margin-top: 10px;">Real-World Breach Examples</h3>
+    
+    <div class="content-box" style="padding: 10px 12px;">
+        <h4>Cloud-Based Identity Attacks (2023-2025)</h4>
+        <ul style="margin-top: 6px; font-size: 11px;">
+            <li><strong>Salesloft/Drift (2025):</strong> 700+ organizations breached after attackers compromised Salesloft's GitHub, stole Drift OAuth tokens, and pivoted into Salesforce instances to exfiltrate data and harvest credentials</li>
+            <li><strong>Gainsight (2025):</strong> 200+ Salesforce instances compromised using tokens stolen in the Salesloft breach; ShinyHunters chained SaaS-to-SaaS trust to extend the supply-chain attack months later</li>
+            <li><strong>Snowflake (2024):</strong> 165 customer environments accessed via infostealer-harvested credentials; accounts lacked MFA and passwords had not been rotated in years</li>
+            <li><strong>Microsoft (2024):</strong> Midnight Blizzard (APT29) password-sprayed a legacy test tenant with no MFA, then abused OAuth apps to access senior leadership email</li>
+            <li><strong>Okta (2023):</strong> 134 customers affected after attackers compromised a support system service account and stole session tokens from HAR files to hijack active sessions</li>
+        </ul>
+        <p style="margin-top: 8px; font-size: 11px;"><strong>Common pattern:</strong> Every breach exploited identity vulnerabilities (stolen OAuth tokens, compromised credentials, session hijacking) across cloud environments where traditional security tools had limited visibility into SaaS-to-SaaS trust relationships.</p>
+    </div>
+    
+    <div class="highlight-box" style="padding: 10px 12px; margin: 8px 0;">
+        <h4>WHY IDENTITY SECURITY PROGRAMS FAIL</h4>
+        <p style="font-size: 11px;"><strong>Common gaps organizations discover:</strong></p>
+        <ul style="margin-top: 6px; font-size: 11px;">
+            <li>67% of organizations have over 10,000 zombie accounts and 40% over-privileged users</li>
+            <li>Stale accounts involved in 35% of insider threat incidents</li>
+            <li>Service accounts often have excessive permissions with no MFA protection</li>
+            <li>Cross-environment visibility gaps mean attacks go undetected as identities move between IdP, IaaS, PaaS, and SaaS</li>
+        </ul>
+        <p style="margin-top: 8px; font-size: 11px;"><strong>The root cause:</strong> Fragmented tools create blind spots. Organizations need unified visibility across all identity types and all environments.</p>
+    </div>
+    
+    <div class="footer">
+        Permiso Security © 2025 | Page 2 of 5 | permiso.io
+    </div>
+</div>
+
+<!-- PAGE 3: FRAMEWORK & PREVENTION -->
+<div class="page">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    
+    <h2 class="page-title">Risk Management Framework</h2>
+    
+    <p>Effective identity risk management requires structured approaches that account for human identities, non-human identities (service accounts, API keys, secrets), and emerging AI identities across all environments.</p>
+    
+    <h3>NIST CSF 2.0 for Identity Security</h3>
+    
+    <div class="three-col">
+        <div class="col-box">
+            <h4>Govern</h4>
+            <p style="font-size: 11px;">Integrate identity management into risk governance. Establish policies for provisioning, access, and lifecycle management.</p>
+        </div>
+        <div class="col-box">
+            <h4>Identify</h4>
+            <p style="font-size: 11px;">Inventory all identities (human and non-human). Assess vulnerabilities in access controls and authentication mechanisms.</p>
+        </div>
+        <div class="col-box">
+            <h4>Protect</h4>
+            <p style="font-size: 11px;">Enforce least privilege across all identity types. Implement PAM for privileged accounts and secrets management.</p>
+        </div>
+        <div class="col-box">
+            <h4>Detect</h4>
+            <p style="font-size: 11px;">Continuously monitor identity-related events. Track anomalous behavior patterns across authentication boundaries.</p>
+        </div>
+        <div class="col-box">
+            <h4>Respond</h4>
+            <p style="font-size: 11px;">Implement predefined incident response protocols. Revoke compromised credentials immediately. Execute containment playbooks.</p>
+        </div>
+        <div class="col-box">
+            <h4>Recover</h4>
+            <p style="font-size: 11px;">Restore systems after identity attacks. Reset permissions, rotate secrets, and conduct post-incident reviews.</p>
+        </div>
+    </div>
+    
+    <div class="ai-box" style="margin-top: 12px;">
+        <h4>CRITICAL INSIGHT: The Non-Human Identity Challenge</h4>
+        <p style="font-size: 11px;">Organizations now manage 10x more non-human identities (service accounts, API keys, secrets, OAuth tokens) than human employees. Traditional IAM systems were designed for human provisioning and access reviews, not for the automated, dynamic nature of cloud-native identities that span multiple environments and authentication boundaries.</p>
+    </div>
+    
+    <h3>Essential Prevention Controls</h3>
+    
+    <div class="three-col">
+        <div class="content-box">
+            <h4>01 | Attack Surface Management</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Deploy ISPM (Identity Security Posture Management) to continuously assess risk across all identity types. Traditional point-in-time assessments miss dynamic cloud environments.</p>
+        </div>
+        <div class="content-box">
+            <h4>02 | Remove Stale Identities</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Regular cleanup of unused accounts, orphaned credentials, and inactive service accounts. Automated discovery essential because manual tracking cannot scale.</p>
+        </div>
+        <div class="content-box">
+            <h4>03 | Privileged Access Management</h4>
+            <p style="font-size: 11px; margin-top: 4px;">PAM for human identities, robust secrets management for non-human identities. Just-in-time access and regular credential rotation.</p>
+        </div>
+    </div>
+    
+    <h3>Identity Risk Assessments</h3>
+    
+    <div class="two-col">
+        <div class="content-box">
+            <h4>Traditional Identity Assessment</h4>
+            <ul style="margin-top: 4px; font-size: 11px;">
+                <li>Inventory all user accounts, roles, and privileges</li>
+                <li>Evaluate access controls against least privilege</li>
+                <li>Analyze authentication mechanisms (MFA, SSO)</li>
+                <li>Assess identity lifecycle management processes</li>
+                <li>Identify compliance gaps (GDPR, HIPAA, SOX)</li>
+            </ul>
+        </div>
+        <div class="ai-box" style="margin: 0;">
+            <h4>AI Identity Assessment (Additional Steps)</h4>
+            <ul style="margin-top: 4px; font-size: 11px;">
+                <li>Discover all AI services connected to corporate systems</li>
+                <li>Map AI agent permissions and data access patterns</li>
+                <li>Identify shadow AI usage through personal accounts</li>
+                <li>Assess AI builder actions across dev environments</li>
+                <li>Evaluate DLP coverage for AI data sharing scenarios</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="highlight-box" style="padding: 10px 12px; margin-top: 10px;">
+        <h4>Quick Wins Priority Matrix</h4>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px;">
+            <div style="background: #ffcdd2; padding: 10px; border-radius: 8px; border: 2px solid #e57373;">
+                <strong style="color: #c62828; font-size: 11px;">Week 1</strong>
+                <p style="font-size: 10px; margin: 4px 0 0 0;">MFA for admins, disable stale admin accounts</p>
+            </div>
+            <div style="background: #ffe0b2; padding: 10px; border-radius: 8px; border: 2px solid #ffb74d;">
+                <strong style="color: #e65100; font-size: 11px;">Month 1</strong>
+                <p style="font-size: 10px; margin: 4px 0 0 0;">Service account audit, implement PAM</p>
+            </div>
+            <div style="background: #fff9c4; padding: 10px; border-radius: 8px; border: 2px solid #fff176;">
+                <strong style="color: #f57f17; font-size: 11px;">Quarter 1</strong>
+                <p style="font-size: 10px; margin: 4px 0 0 0;">Access certification, least privilege automation</p>
+            </div>
+            <div style="background: #c8e6c9; padding: 10px; border-radius: 8px; border: 2px solid #81c784;">
+                <strong style="color: #2e7d32; font-size: 11px;">Year 1</strong>
+                <p style="font-size: 10px; margin: 4px 0 0 0;">Advanced analytics, zero trust migration</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Permiso Security © 2025 | Page 3 of 5 | permiso.io
+    </div>
+</div>
+
+<!-- PAGE 4: DETECTION & RESPONSE -->
+<div class="page">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    
+    <h2 class="page-title">Real-Time Detection & Response</h2>
+    
+    <p>Prevention alone is insufficient. Organizations need real-time threat detection that identifies and responds to identity compromise across all environments (IdP, IaaS, PaaS, SaaS).</p>
+    
+    <h3>Why Traditional Tools Create Visibility Gaps</h3>
+    
+    <table style="font-size: 11px;">
+        <thead>
+            <tr>
+                <th>Tool</th>
+                <th>What It Sees</th>
+                <th>What It Misses</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>SIEM</strong></td>
+                <td>Individual events and logs</td>
+                <td>Identity behavior patterns across authentication boundaries</td>
+            </tr>
+            <tr>
+                <td><strong>IAM</strong></td>
+                <td>Human provisioning and access requests</td>
+                <td>Runtime activity, NHI usage, cross-environment behavior</td>
+            </tr>
+            <tr>
+                <td><strong>CASB</strong></td>
+                <td>Sanctioned SaaS application usage</td>
+                <td>Federated access patterns, OAuth delegation, shadow IT</td>
+            </tr>
+            <tr>
+                <td><strong>CSPM</strong></td>
+                <td>Cloud resource misconfigurations</td>
+                <td>Identity-centric attacks, credential abuse, privilege escalation</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="highlight-box" style="padding: 10px 12px; margin: 8px 0;">
+        <h4>THE IDENTITY VISIBILITY CHALLENGE</h4>
+        <p style="font-size: 11px;"><strong>You cannot detect what you cannot see.</strong> Most organizations struggle with visibility into service account activity, federated authentication patterns, cross-environment identity movement, non-human identity usage patterns, and shadow IT accessed using corporate credentials.</p>
+        <p style="margin-top: 6px; font-size: 11px;"><strong>The gap:</strong> Traditional tools were built for network and endpoint monitoring. They lack the ability to stitch together identity behavior across authentication boundaries.</p>
+    </div>
+    
+    <h3>ITDR: Identity Threat Detection and Response</h3>
+    
+    <div class="two-col">
+        <div class="content-box">
+            <h4>Core ITDR Capabilities</h4>
+            <ul style="margin-top: 4px; font-size: 11px;">
+                <li><strong>Runtime Intelligence:</strong> Monitor actual identity behavior, not just static configurations</li>
+                <li><strong>Session Building:</strong> Stitch together activity across IdPs, IaaS, PaaS, and SaaS</li>
+                <li><strong>Behavioral Analytics:</strong> Detect anomalies in how identities access systems</li>
+                <li><strong>High-Fidelity Alerts:</strong> Filter signal from noise with threat-informed rules</li>
+            </ul>
+        </div>
+        <div class="ai-box" style="margin: 0;">
+            <h4>Permiso's AI Identity Coverage</h4>
+            <p style="font-size: 11px;">Permiso extends runtime intelligence and threat detection to emerging AI identities:</p>
+            <ul style="margin-top: 4px; font-size: 11px;">
+                <li><strong>AI Service Discovery:</strong> Identify all AI platforms accessing corporate systems</li>
+                <li><strong>Shadow AI Detection:</strong> Find personal AI accounts using corporate credentials</li>
+                <li><strong>Agent Behavior Tracking:</strong> Monitor autonomous AI agent actions</li>
+                <li><strong>DLP Integration:</strong> Flag sensitive data sharing with external AI models</li>
+            </ul>
+        </div>
+    </div>
+    
+    <h3>Incident Response Essentials</h3>
+    
+    <div class="three-col">
+        <div class="content-box">
+            <h4>01 | Real-Time Monitoring</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Deploy ITDR covering human, non-human, and vendor identities across all environments.</p>
+        </div>
+        <div class="content-box">
+            <h4>02 | Predefined Playbooks</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Establish clear protocols: Who revokes credentials? Who isolates compromised systems? Define before incidents occur.</p>
+        </div>
+        <div class="content-box">
+            <h4>03 | Regular Drills</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Conduct incident response simulations and tabletop exercises testing team response to identity compromise scenarios.</p>
+        </div>
+    </div>
+    
+    <div class="content-box">
+        <h4>Key Detection Metrics</h4>
+        <table style="margin-top: 6px; font-size: 11px;">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Target</th>
+                    <th>Why It Matters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Time to detect compromise</td>
+                    <td>&lt; 1 hour</td>
+                    <td>Limits damage window</td>
+                </tr>
+                <tr>
+                    <td>Identity coverage</td>
+                    <td>&gt; 95%</td>
+                    <td>Gaps create blind spots</td>
+                </tr>
+                <tr>
+                    <td>False positive rate</td>
+                    <td>&lt; 10%</td>
+                    <td>Alert fatigue kills programs</td>
+                </tr>
+                <tr>
+                    <td>Alert to response time</td>
+                    <td>&lt; 30 min</td>
+                    <td>Speed matters in breaches</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="ai-box" style="margin-top: 8px; padding: 10px 12px;">
+        <h4>PERMISO'S UNIFIED IDENTITY SECURITY PLATFORM</h4>
+        <p style="font-size: 11px;"><strong>Industry's first combined ISPM and ITDR solution providing complete coverage across all identity types and environments.</strong></p>
+        <ul style="margin-top: 6px; font-size: 11px;">
+            <li><strong>Runtime Intelligence:</strong> 1,500+ detection signals from P0 Labs threat researchers tracking active threat actors</li>
+            <li><strong>Universal Coverage:</strong> Human, non-human, vendor identities PLUS emerging AI identities (users, builders, agents)</li>
+            <li><strong>Single Platform:</strong> Unified visibility across IdP, IaaS, PaaS, and SaaS environments</li>
+            <li><strong>Threat-Informed:</strong> Behavioral monitoring based on real breaches, not theoretical risks</li>
+        </ul>
+    </div>
+    
+    <div class="footer">
+        Permiso Security © 2025 | Page 4 of 5 | permiso.io
+    </div>
+</div>
+
+<!-- PAGE 5: CONCLUSION -->
+<div class="page">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    
+    <h2 class="page-title">The Path Forward</h2>
+    
+    <div class="highlight-box">
+        <h4>THE REALITY CHECK</h4>
+        <p style="font-size: 11px;">Organizations now manage 10x more non-human identities (service accounts, API keys, OAuth tokens, secrets) than human employees. The attack surface has exploded across fragmented cloud environments where traditional perimeters no longer exist.</p>
+        <p style="margin-top: 8px; font-size: 11px;"><strong>Despite 86% of organizations claiming they can identify their riskiest identities, 45% still suffered identity-related breaches in the past year.</strong> This reveals a critical gap: knowing identities exist is not the same as securing them across their entire lifecycle and across all authentication boundaries.</p>
+    </div>
+    
+    <h3>What CISOs Must Do Now</h3>
+    
+    <div class="three-col">
+        <div class="content-box">
+            <h4>01 | Complete Inventory</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Know every identity: human employees, contractors, vendors, service accounts, API keys, OAuth tokens, and secrets.</p>
+        </div>
+        <div class="content-box">
+            <h4>02 | Break Down Silos</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Adopt unified platforms that track identities across IdP, IaaS, PaaS, and SaaS authentication boundaries.</p>
+        </div>
+        <div class="content-box">
+            <h4>03 | Deploy ITDR</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Implement Identity Threat Detection and Response with real-time monitoring and behavioral analytics.</p>
+        </div>
+        <div class="content-box">
+            <h4>04 | Implement ISPM</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Continuously assess posture and reduce identity risks with threat-informed controls based on real attacks.</p>
+        </div>
+        <div class="content-box">
+            <h4>05 | Secure Authority</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Ensure CISO has direct authority over identity security strategy (not just IT operations).</p>
+        </div>
+        <div class="content-box">
+            <h4>06 | Build Culture</h4>
+            <p style="font-size: 11px; margin-top: 4px;">Implement continuous training covering phishing, MFA, credential hygiene, and emerging threats.</p>
+        </div>
+    </div>
+    
+    <h3 style="margin-top: 8px;">The Emerging AI Challenge</h3>
+    
+    <div class="ai-box" style="margin: 6px 0; padding: 10px 12px;">
+        <p style="font-size: 11px;"><strong>AI adoption introduces unique security challenges that Permiso addresses:</strong></p>
+        <ul style="margin-top: 6px; font-size: 11px;">
+            <li><strong>Visibility Gap:</strong> Most organizations cannot see which AI services employees use or how they authenticate</li>
+            <li><strong>Shadow AI:</strong> Personal AI accounts (ChatGPT, Copilot) accessing corporate data without oversight</li>
+            <li><strong>Inherited Permissions:</strong> AI agents often inherit excessive privileges from their human creators</li>
+            <li><strong>Machine Speed:</strong> Autonomous agents operate faster than traditional monitoring can track</li>
+        </ul>
+        <p style="margin-top: 8px; font-size: 11px;"><strong>Permiso extends the same runtime intelligence to AI identities, providing unified visibility across human, non-human, and AI.</strong></p>
+    </div>
+    
+    <div class="cta-box" style="padding: 16px; margin-top: 10px;">
+        <h3 style="font-size: 22px; margin-top: 0;">How Permiso Delivers Complete Identity Security</h3>
+        <p style="font-size: 12px; margin-bottom: 6px;">Comprehensive coverage across all environments and all identity types including the complete AI spectrum.</p>
+        <ul style="font-size: 12px; margin-top: 8px;">
+            <li><strong>Universal Coverage:</strong> Human, non-human, vendor, and AI identities</li>
+            <li><strong>Unified Platform:</strong> Single ISPM + ITDR platform across IdP, IaaS, PaaS, SaaS</li>
+            <li><strong>Runtime Intelligence:</strong> 1,500+ detection signals from P0 Labs researchers</li>
+            <li><strong>Threat-Informed:</strong> Behavioral monitoring, not just static configuration</li>
+        </ul>
+        <a href="https://permiso.io" class="cta-button">TRY PERMISO NOW</a>
+        <p style="margin-top: 10px; font-size: 13px; border-top: 2px solid rgba(255,255,255,0.3); padding-top: 10px;">
+            Clear the Clouds of Confusion<br>
+            <strong style="font-size: 15px;">permiso.io | info@permiso.io</strong>
+        </p>
+    </div>
+    
+    <p style="text-align: center; margin-top: 8px; font-size: 13px; font-style: italic; color: #1a237e; font-weight: 600; position: relative; z-index: 10;">
+        Identity is the new perimeter.<br>
+        The question is whether your security can see and defend it everywhere it goes.
+    </p>
+    
+    <div class="footer">
+        Permiso Security © 2025 | Page 5 of 5 | permiso.io
+    </div>
+</div>
+
+</body>
+</html>
